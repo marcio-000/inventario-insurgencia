@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Access from './Access'
 import { useBanner } from './banners'
-import { auth, inventory, signOut, demoMode } from './api'
+import { auth, inventory, signOut } from './api'
 import Dashboard from './Dashboard'
 import '@fontsource-variable/inter/index.css'
 import '@fontsource/anton/latin-400.css'
@@ -110,6 +110,6 @@ function App() {
 const root = createRoot(document.getElementById('root'))
 root.render(
   <React.Suspense fallback={<div role="status">Abrindo demonstração…</div>}>
-    {demoMode ? <Demo /> : <App />}
+    <App />
   </React.Suspense>,
 )

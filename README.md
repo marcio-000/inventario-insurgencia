@@ -10,14 +10,14 @@ Sistema React + Vite com dados persistentes no Supabase. A pasta contém o aplic
 2. Antes do primeiro deploy, adicione a variável de ambiente **VITE_SUPABASE_KEY** para o build de produção. Copie apenas o valor que começa com `sb_publishable_` do arquivo local `.env.local` ou de [API Keys do Supabase](https://supabase.com/dashboard/project/ccchmiplbngjoahihpyk/settings/api-keys). Nunca use uma chave secreta ou de serviço. Se alterar a variável depois, refaça o deploy.
 3. Clique em **Deploy**. O arquivo [netlify.toml](netlify.toml) define a URL do Supabase, Node.js 24, o comando `npm test && npm run build`, a pasta de publicação `dist` e os cabeçalhos HTTP. [Guia do Vite na Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/).
 4. Em [Authentication → URL Configuration](https://supabase.com/dashboard/project/ccchmiplbngjoahihpyk/auth/url-configuration), inclua a origem HTTPS do site em **Redirect URLs** para confirmação de e-mail e recuperação de senha. Se for o domínio principal, defina também **Site URL**. Preserve os endereços de outros ambientes ainda em uso.
-5. Confira o acesso em `/` e o modo de demonstração em `/?demo=1`. A publicação do site não aplica migrações SQL. O ajuste individual funciona com a versão anterior do banco. A contagem em lote depende da migração [inventory_counts](supabase/migrations/20261217160000_inventory_counts.sql).
+5. Confira o acesso em `/` e, após entrar como administrador, ative a demonstração no painel. A publicação do site não aplica migrações SQL. O ajuste individual funciona com a versão anterior do banco. A contagem em lote depende da migração [inventory_counts](supabase/migrations/20261217160000_inventory_counts.sql).
 
 ## Publicar na Vercel
 
 1. Em [Novo projeto na Vercel](https://vercel.com/new), importe `marcio-000/inventario-insurgencia` com a branch `main` e a raiz do repositório. O arquivo [vercel.json](vercel.json) define Vite, instalação com npm, testes, build, saída em `dist` e cabeçalhos HTTP. O projeto usa Node.js 24.x.
 2. Antes de clicar em **Deploy**, em **Environment Variables**, importe as duas linhas do arquivo local `.env.local` ou preencha a tabela abaixo. Inclua Production e, se precisar testar prévias, Preview. Alterações posteriores exigem um novo build. [Variáveis de ambiente do Vite na Vercel](https://vercel.com/docs/frameworks/frontend/vite).
 3. Após o deploy, em [Authentication → URL Configuration](https://supabase.com/dashboard/project/ccchmiplbngjoahihpyk/auth/url-configuration), configure **Site URL** com a origem HTTPS do domínio definitivo. Inclua essa origem em **Redirect URLs** para a confirmação de e-mail e a recuperação de senha. Mantenha a origem local se ainda usar o servidor local. [Guia de redirecionamentos](https://supabase.com/docs/guides/auth/redirect-urls).
-4. Confira o login em `/` e a demonstração em `/?demo=1`. O deploy não executa SQL. A migração [inventory_counts](supabase/migrations/20261217160000_inventory_counts.sql) foi validada localmente e ainda precisa de confirmação no banco remoto para habilitar a contagem em lote. Não reaplique migrações já registradas.
+4. Confira o login em `/` e, após entrar como administrador, ative a demonstração no painel. O deploy não executa SQL. A migração [inventory_counts](supabase/migrations/20261217160000_inventory_counts.sql) foi validada localmente e ainda precisa de confirmação no banco remoto para habilitar a contagem em lote. Não reaplique migrações já registradas.
 
 | Variável | Valor |
 | --- | --- |
@@ -32,7 +32,7 @@ Em um clone novo, copie `.env.example` para `.env.local`, preencha a chave publi
 
 No painel administrativo, ative **Modo demonstração** no topo de **Visão geral** ou **Configurações**. Desative o interruptor ou use **Sair da demonstração** para voltar aos dados reais na mesma sessão. **Reiniciar** restaura apenas os exemplos. A simulação fica em memória e é descartada ao sair ou recarregar. O CSV de demonstração é identificado pelo nome.
 
-Também é possível abrir [Explorar com dados fictícios](http://localhost:3000/?demo=1) pelo login, sem acessar a conta administrativa.
+A demonstração exige uma sessão administrativa autorizada.
 
 Na pasta do projeto, com Node instalado, execute `npm.cmd run build` e depois `npm.cmd run preview`. Abra http://localhost:3000. Após reinstalar as dependências com `npm.cmd ci`, refaça o build. Para desenvolvimento, use `npm.cmd run dev` com a porta 3000 livre.
 

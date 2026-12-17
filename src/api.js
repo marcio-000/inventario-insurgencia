@@ -1,13 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
-export const demoMode = new URLSearchParams(location.search).get('demo') === '1'
-export const db = demoMode
-  ? null
-  : createClient(
-      import.meta.env.VITE_SUPABASE_URL,
-      import.meta.env.VITE_SUPABASE_KEY,
-      { auth: { storage: sessionStorage, detectSessionInUrl: true } },
-    )
-export const auth = db?.auth
+export const db = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_KEY,
+  { auth: { storage: sessionStorage, detectSessionInUrl: true } },
+)
+export const auth = db.auth
 // Verify the current password without downgrading the administrator's MFA session.
 async function verifyPassword(current) {
   const {

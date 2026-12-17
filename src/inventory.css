@@ -231,15 +231,12 @@
     font-size: 12px;
   }
 }
-.demo-bar,
-.demo-link {
+.demo-bar {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-}
-.demo-bar {
   border: 1px solid #8b6128;
   background: #2a2116;
   border-radius: 12px;
@@ -254,23 +251,8 @@
   margin-top: 3px;
   color: #e8d7bd;
 }
-.demo-bar button,
-.demo-link {
+.demo-bar button {
   min-height: 44px;
-}
-.demo-link {
-  font-size: 14px;
-  color: #dddde4;
-  font-weight: 600;
-  text-decoration: none;
-}
-.demo-link:hover,
-.demo-link:focus-visible {
-  color: #ff8590;
-  text-decoration: underline;
-}
-.demo-link svg {
-  width: 17px;
 }
 .demo-control {
   display: flex;

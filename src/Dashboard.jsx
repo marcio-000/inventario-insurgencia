@@ -448,9 +448,7 @@ export default function Dashboard({
     [modal, setModal] = useState(),
     [notice, notify] = useState('')
   const banner = useBanner(demo ? null : pageKeys[page])
-  const exit = demo
-    ? (switchMode ?? (() => location.assign(location.pathname)))
-    : signOut
+  const exit = demo ? switchMode : signOut
   const demoSwitch = switchMode && (
     <button
       className="demo-switch"

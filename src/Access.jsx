@@ -258,11 +258,6 @@ export default function Access({
               )
             )}
           </div>
-          {mode === 'login' && (
-            <a className="demo-link" href="?demo=1">
-              Explorar com dados fictícios <ArrowRight />
-            </a>
-          )}
         </form>
       </section>
     </main>

@@ -133,6 +133,45 @@ try {
   await page.goto(previewUrl)
   await btn('Entrar').waitFor()
   await shot('login')
+  const metrics = async () =>
+    (await page.locator('.metrics b').allTextContents()).map((t) =>
+      t.replace(/\s/g, ''),
+    )
+  assert.equal(await page.locator('a[href*="demo"]').count(), 0)
+  await page.goto(previewUrl + '/?demo=1')
+  await btn('Entrar').waitFor()
+  assert.equal(
+    await page.locator('.workspace,.demo-bar,.demo-switch').count(),
+    0,
+  )
+  await resize(390, 844)
+  await shot('login-mobile')
+  await resize(1536, 1024)
+  await page.locator('[name=email]').fill(user.email)
+  await page.locator('[name=password]').fill('fixture-only')
+  await click('Entrar')
+  await page.getByText(/HTTP 400 · 22023/).waitFor()
+  await click('Tentar novamente')
+  await fill('Código', '123456')
+  await click('Ativar')
+  await page.getByText(/tem 40 caracteres/).waitFor()
+  assert.equal(attempts, 0)
+  await fill('Código', 'b'.repeat(40))
+  await click('Ativar')
+  await page.getByText('Código inválido ou já utilizado.').waitFor()
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'Insurgencia-ativacao.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('A'.repeat(40) + '\r\n'),
+  })
+  await page.getByText(/Código carregado/).waitFor()
+  await click('Ativar')
+  await btn('Novo evento').waitFor()
+  assert.equal(attempts, 2)
+  await shot('painel')
+  const adminMetrics = await metrics()
+  const adminSnapshot = structuredClone(state)
+  const modeSwitch = page.getByRole('switch', { name: 'Modo demonstração' })
   const demoRequests = []
   const trackDemo = (request) => {
     if (new URL(request.url()).hostname.endsWith('.supabase.co'))
@@ -140,12 +179,8 @@ try {
   }
   await page.waitForLoadState('networkidle')
   page.on('request', trackDemo)
-  await page.getByRole('link', { name: 'Explorar com dados fictícios' }).click()
+  await modeSwitch.click()
   await btn('Sair da demonstração').waitFor()
-  const metrics = async () =>
-    (await page.locator('.metrics b').allTextContents()).map((t) =>
-      t.replace(/\s/g, ''),
-    )
   assert.deepEqual(await metrics(), [
     '1.284',
     'R$15.920,00',
@@ -178,35 +213,8 @@ try {
   assert.deepEqual(demoRequests, [])
   page.off('request', trackDemo)
   await click('Sair da demonstração')
-  await btn('Entrar').waitFor()
-  await resize(390, 844)
-  await shot('login-mobile')
   await resize(1536, 1024)
-  await page.locator('[name=email]').fill(user.email)
-  await page.locator('[name=password]').fill('fixture-only')
-  await click('Entrar')
-  await page.getByText(/HTTP 400 · 22023/).waitFor()
-  await click('Tentar novamente')
-  await fill('Código', '123456')
-  await click('Ativar')
-  await page.getByText(/tem 40 caracteres/).waitFor()
-  assert.equal(attempts, 0)
-  await fill('Código', 'b'.repeat(40))
-  await click('Ativar')
-  await page.getByText('Código inválido ou já utilizado.').waitFor()
-  await page.locator('input[type=file]').setInputFiles({
-    name: 'Insurgencia-ativacao.txt',
-    mimeType: 'text/plain',
-    buffer: Buffer.from('A'.repeat(40) + '\r\n'),
-  })
-  await page.getByText(/Código carregado/).waitFor()
-  await click('Ativar')
   await btn('Novo evento').waitFor()
-  assert.equal(attempts, 2)
-  await shot('painel')
-  const adminMetrics = await metrics()
-  const adminSnapshot = structuredClone(state)
-  const modeSwitch = page.getByRole('switch', { name: 'Modo demonstração' })
   await modeSwitch.click()
   await btn('Sair da demonstração').waitFor()
   assert(await modeSwitch.isChecked())
