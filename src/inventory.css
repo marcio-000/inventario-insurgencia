@@ -1,0 +1,326 @@
+.workspace .secondary,
+.workspace .banner .secondary,
+.workspace .stock-actions button {
+  border: 1px solid #55555f;
+  background: #202024;
+  border-radius: 9px;
+}
+.workspace .secondary:hover,
+.workspace .stock-actions button:hover {
+  background: #303037;
+}
+.workspace .stock-actions button.warn:hover {
+  background: #541a22;
+}
+.workspace .metrics {
+  gap: 0;
+  background: #161619;
+  border: 1px solid #35353c;
+  border-radius: 14px;
+  padding-block: 14px;
+}
+.workspace .metrics .metric {
+  min-width: 0;
+  padding-block: 4px;
+}
+.workspace .metric + .metric {
+  border-left: 1px solid #35353c;
+}
+.workspace .metrics .metric i {
+  background: #28282e;
+  color: #dedee6;
+}
+.workspace .metrics .metric:first-child i {
+  background: #441a20;
+  color: #ff7b86;
+}
+@container screen (max-width:780px) {
+  .workspace .metrics {
+    padding: 0 12px;
+  }
+  .workspace .metrics .metric {
+    padding: 14px 6px;
+  }
+  .workspace .metric:nth-child(odd) {
+    border-left: 0;
+  }
+  .workspace .metric:nth-child(n + 3) {
+    border-top: 1px solid #35353c;
+  }
+}
+.inventory-overview,
+.stock-links,
+.catalog-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.inventory-overview {
+  background: #161619;
+  border: 1px solid #35353c;
+  padding: 12px 20px;
+  gap: 18px;
+  border-radius: 14px;
+}
+.inventory-overview h2 {
+  font-family: var(--narrow);
+  font-weight: 700;
+}
+.inventory-overview .text {
+  margin-left: auto;
+  min-height: 44px;
+}
+.stock-links button {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 6px 12px;
+  color: #dedee5;
+  border: 1px solid #38383f;
+  border-radius: 9px;
+  background: #1d1d22;
+  justify-content: space-between;
+}
+.stock-links b {
+  border-radius: 5px;
+  background: #303037;
+  padding: 3px 7px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.stock-links button:nth-child(2) b,
+.stock-links button:nth-child(3) b {
+  color: #ff969e;
+  background: #422129;
+}
+.stock-links button:hover,
+.stock-links button[aria-pressed='true'] {
+  background: #37191f;
+  border-color: #ed4452;
+  color: #fff;
+}
+.catalog-tools {
+  margin: 18px 0 12px;
+}
+.catalog-tools label {
+  flex: 1;
+  color: #c7c7cf;
+  font-size: 13px;
+  font-weight: 550;
+  position: relative;
+  min-width: 178px;
+}
+.catalog-tools label:first-child {
+  flex: 1.6;
+}
+.catalog-tools label svg {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: #aeafb8;
+}
+.catalog-tools input {
+  padding-left: 44px;
+}
+.catalog-tools :is(input, select) {
+  color: #fafafa;
+  height: 46px;
+  font-size: 14px;
+  border-color: #44444b;
+}
+.catalog-tools input::placeholder {
+  color: #a5a5af;
+}
+.catalog-tools + .stock-links {
+  margin-bottom: 18px;
+}
+.item-title small,
+.stock-quantity small {
+  display: block;
+  font-size: 12px;
+  color: #bdbdc6;
+  line-height: 1.5;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.stock-quantity {
+  font-weight: 650;
+}
+.panel:has(.catalog-tools) td {
+  font-variant-numeric: tabular-nums;
+}
+.panel:has(.catalog-tools) th {
+  color: #c8c8d0;
+}
+.panel:has(.catalog-tools) tbody tr:hover {
+  background: #1e1e23;
+}
+.panel:has(.catalog-tools) .item-title {
+  overflow-wrap: anywhere;
+}
+.panel:has(.catalog-tools) td .item {
+  min-width: 0;
+}
+@container screen (min-width:1181px) {
+  .panel:has(.catalog-tools) td,
+  .panel:has(.catalog-tools) th {
+    padding: 12px clamp(6px, 0.8vw, 16px);
+  }
+  .panel:has(.catalog-tools) .item-title small {
+    max-width: 24ch;
+    white-space: normal;
+  }
+}
+@container screen (max-width:1180px) {
+  .inventory-overview {
+    gap: 12px;
+  }
+  .workspace .panel:has(.catalog-tools) td:nth-child(4) {
+    grid-column: 1;
+  }
+  .workspace .panel:has(.catalog-tools) td:nth-child(5) {
+    grid-column: 2;
+  }
+}
+@container screen (max-width:780px) {
+  .inventory-overview {
+    padding: 12px;
+  }
+  .inventory-overview .stock-links {
+    order: 3;
+  }
+  .stock-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  .stock-links button {
+    padding-inline: 10px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .catalog-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog-tools label,
+  .catalog-tools select {
+    min-width: 0;
+    width: 100%;
+  }
+  .panel:has(.catalog-tools) .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .panel:has(.catalog-tools) .actions button {
+    flex: 1;
+    padding-inline: 8px;
+    white-space: nowrap;
+    font-size: 17px;
+    gap: 6px;
+  }
+}
+@container screen (max-width:370px) {
+  .panel:has(.catalog-tools) .actions button {
+    font-size: 16px;
+  }
+  .stock-links button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+.demo-bar,
+.demo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.demo-bar {
+  border: 1px solid #8b6128;
+  background: #2a2116;
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: #ffe1a8;
+}
+.demo-bar > div {
+  margin-right: auto;
+}
+.demo-bar small {
+  display: block;
+  margin-top: 3px;
+  color: #e8d7bd;
+}
+.demo-bar button,
+.demo-link {
+  min-height: 44px;
+}
+.demo-link {
+  font-size: 14px;
+  color: #dddde4;
+  font-weight: 600;
+  text-decoration: none;
+}
+.demo-link:hover,
+.demo-link:focus-visible {
+  color: #ff8590;
+  text-decoration: underline;
+}
+.demo-link svg {
+  width: 17px;
+}
+.demo-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.demo-control small {
+  color: #c5c5cd;
+}
+.demo-switch {
+  min-height: 44px;
+  font-weight: 650;
+}
+.demo-switch span {
+  display: flex;
+  align-items: center;
+  background: #50505b;
+  padding: 3px;
+  width: 42px;
+  border-radius: 20px;
+}
+.demo-switch span::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+.demo-switch[aria-checked='true'] span {
+  background: #cc1025;
+}
+.demo-switch[aria-checked='true'] span::after {
+  transform: translateX(18px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-switch span::after {
+    transition: transform 0.16s;
+  }
+}
+@container screen (max-width:540px) {
+  .demo-bar {
+    padding: 10px;
+    gap: 6px 12px;
+  }
+  .demo-bar button {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .demo-bar > div {
+    width: 100%;
+  }
+}

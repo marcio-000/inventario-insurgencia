@@ -1,0 +1,17 @@
+﻿node_modules/
+dist/
+.env*
+!.env.example
+output/
+.playwright-cli/
+*.local
+*.log
+.vercel/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+*.pem
+*.key
+Insurgencia-ativacao*.txt
+.DS_Store
+Thumbs.db

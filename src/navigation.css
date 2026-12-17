@@ -1,0 +1,346 @@
+.chart-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c5c5cb;
+  font-size: 13px;
+}
+.chart-label select {
+  width: auto;
+  color: white;
+}
+.workspace .primary {
+  background: linear-gradient(#db0d21, #c00417);
+}
+.skip-main {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  padding: 12px;
+  background: white;
+  color: black;
+  z-index: 12;
+  transform: translateY(-150%);
+}
+.skip-main:focus {
+  transform: none;
+}
+.app {
+  --sidebar: clamp(232px, 18vw, 270px);
+  --rail-edge: #303035;
+  --rail-muted: #a4a4ae;
+}
+.app aside {
+  background: #111114;
+  border-color: var(--rail-edge);
+  padding: 0 14px 16px;
+  scrollbar-width: thin;
+}
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 24px 0 22px 6px;
+  border-bottom: 1px solid var(--rail-edge);
+}
+.rail-head .brand {
+  margin: 0;
+  width: min(72%, 166px);
+}
+.rail-switch,
+.rail-head .closeMenu,
+.account > button:last-child {
+  width: 44px;
+  height: 44px;
+  color: var(--rail-muted);
+  flex: none;
+  border-radius: 10px;
+}
+.rail-head .closeMenu {
+  order: 0;
+  align-self: center;
+}
+aside nav {
+  gap: 6px;
+}
+aside nav small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rail-muted);
+  padding: 26px 14px 9px;
+}
+aside nav button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 13px;
+  min-height: 50px;
+  padding: 12px 14px;
+  text-transform: none;
+  font:
+    560 15px/1.3 'Inter Variable',
+    sans-serif;
+  color: #d7d7de;
+}
+.large-type aside nav button {
+  font-size: 17px;
+}
+aside nav button svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+  color: #adadb8;
+}
+aside nav button b,
+aside nav button .nav-arrow {
+  margin-left: auto;
+  font-size: 12px;
+  color: inherit;
+}
+aside nav button b {
+  background: #382127;
+  color: #ff939a;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+aside nav button.active {
+  background: linear-gradient(107deg, #d30d20, #ad0619);
+  color: white;
+  box-shadow: inset 0 1px #ffffff25;
+}
+aside nav button.active:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#42000a77 1px, transparent 1.4px) 0 0/5px 5px;
+  mask-image: linear-gradient(110deg, transparent 50%, black);
+}
+aside nav button.active svg {
+  color: white;
+}
+aside nav button.active b {
+  background: #720311;
+  color: white;
+}
+aside button:hover:not(.active) {
+  background: #25252b;
+  color: white;
+}
+aside button:active {
+  transform: scale(0.98);
+}
+aside nav + nav {
+  padding: 30px 0 12px;
+}
+aside .account {
+  border-color: var(--rail-edge);
+  gap: 0;
+  padding: 14px 0 0;
+}
+.account-profile {
+  padding: 7px;
+  border-radius: 9px;
+}
+.account-profile .avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+.account-profile strong {
+  font-size: 13px;
+}
+.account-profile small {
+  display: block;
+  margin-top: 4px;
+  color: var(--rail-muted);
+  font-size: 12px;
+}
+.workspace .panel,
+.workspace > .summary {
+  border-color: #35353c;
+  background: #161619;
+  border-radius: 14px;
+}
+.workspace .banner {
+  border-color: #39393e;
+  border-radius: 14px;
+}
+.workspace .banner .secondary {
+  background: #111115ed;
+  border-color: #ffffff69;
+}
+.workspace .banner .secondary:hover {
+  background: #29292e;
+}
+.workspace .metrics i {
+  border-radius: 9px;
+}
+.workspace .metrics .metric {
+  align-items: center;
+}
+.workspace .metrics b {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  margin-top: 5px;
+}
+.workspace .metrics span {
+  color: #bebec8;
+  font-weight: 600;
+  margin-top: 0;
+}
+.workspace .panel h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.workspace .panel header :is(button, select, input) {
+  min-height: 44px;
+}
+.workspace .panel .scroll td button {
+  min-height: 44px;
+}
+.workspace .warn,
+.workspace .text {
+  color: #ff6673;
+}
+.workspace .stock-actions button {
+  min-height: 44px;
+  min-width: 44px;
+}
+@container screen (min-width:981px) {
+  .compact aside,
+  .compact .workspace {
+    --sidebar: 84px;
+  }
+  .compact aside .brand,
+  .compact nav small,
+  .compact nav button :is(span, b, .nav-arrow),
+  .compact .account-profile > span:last-child {
+    display: none;
+  }
+  .compact aside nav:first-of-type {
+    margin-top: 18px;
+  }
+  .compact .rail-head,
+  .compact nav button {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .compact .account {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .compact .account > button {
+    margin: 0;
+  }
+}
+@container screen (max-width:980px) {
+  .app aside {
+    width: min(344px, 100%);
+    padding: env(safe-area-inset-top) 18px
+      calc(14px + env(safe-area-inset-bottom));
+  }
+  .rail-head {
+    padding: 15px 0 15px 8px;
+  }
+  .rail-switch {
+    display: none;
+  }
+  .app .mobile {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    padding: 8px 23px;
+    margin-bottom: 12px;
+    background: #111114;
+    border-bottom: 1px solid var(--rail-edge);
+  }
+  .mobile > img {
+    justify-self: center;
+    width: 118px;
+  }
+  .mobile > .plain {
+    border-radius: 10px;
+    border: 1px solid #38383d;
+    background: #1d1d22;
+  }
+  .quick-profile {
+    width: 44px;
+  }
+  .app .shade {
+    background: #050509b8;
+    backdrop-filter: blur(4px);
+  }
+  .app .dock {
+    background: #141417;
+    border-top: 1px solid #34343b;
+  }
+  .app .dock button {
+    position: relative;
+  }
+  .app .dock [aria-current] {
+    color: #ff7380;
+    background: none;
+  }
+  .dock [aria-current]:before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 38px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: #ff2537;
+  }
+}
+@container screen (max-width:500px) {
+  .app aside {
+    width: 100%;
+  }
+}
+@container screen (max-width:540px) {
+  .workspace .metrics .metric {
+    text-align: center;
+    gap: 9px;
+  }
+  .workspace .metrics .metric > div {
+    width: 100%;
+  }
+  .workspace .metrics b {
+    font-size: clamp(21px, 6.2cqw, 28px);
+  }
+  .workspace .chart-label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .workspace .chart-label select {
+    flex: 1;
+  }
+}
+body:has(aside.show) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  aside.show {
+    animation: slide-in 0.2s ease-out;
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  aside nav button svg {
+    transition: transform 0.16s;
+  }
+  aside nav button:hover svg:first-child {
+    transform: translateX(2px);
+  }
+}

@@ -1,0 +1,637 @@
+#root,
+.app {
+  container: screen / inline-size;
+}
+.app.phone {
+  max-width: 500px;
+  margin: auto;
+  --gap: 12px;
+}
+.phone .workspace {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #ff1123, #b4000c);
+  overflow: hidden;
+  font-weight: 750;
+  font-size: 17px;
+  color: white;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.account-profile {
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+}
+.account-profile > span:last-child {
+  min-width: 0;
+}
+.account-profile strong {
+  display: -webkit-box;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-weight: 600;
+  font-size: 14px;
+}
+.quick-profile {
+  margin-left: auto;
+  min-height: 44px;
+}
+.quick-profile .avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+}
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 500px);
+  background: #101013;
+  border-top: 1px solid var(--edge);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index: 3;
+}
+.dock button {
+  min-height: 54px;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(9px, 2.7cqw, 12px);
+  font-weight: 600;
+  color: #cdccd2;
+}
+.dock [aria-current] {
+  color: #ff4352;
+  background: #450c13;
+  border-radius: 8px;
+}
+.phone [role='status'] {
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.preferences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.preferences > .panel:nth-child(n + 3) {
+  grid-column: 1/-1;
+}
+.preferences .panel {
+  padding: 13px 24px;
+}
+.preferences header {
+  margin-bottom: 12px;
+}
+.workspace:has(.preferences) .banner {
+  padding-bottom: 34px;
+}
+.workspace:has(.preferences) .banner button {
+  min-width: 142px;
+}
+.profile-form {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.photo-edit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.photo-edit .avatar {
+  width: 110px;
+  height: 110px;
+  font: 700 60px var(--narrow);
+}
+.photo-edit small {
+  margin-top: 6px;
+}
+.photo-edit .secondary {
+  min-height: 42px;
+  padding: 9px 16px;
+}
+.profile-form .primary {
+  font-size: 24px;
+}
+.profile-form .primary:disabled {
+  opacity: 0.8;
+}
+.profile-form input {
+  font-size: 18px;
+}
+.display-options {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.display-options label,
+.larger {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 14px;
+}
+.display-options label {
+  font-size: 19px;
+  border: 1px solid #707078;
+  border-radius: 10px;
+  min-height: 88px;
+  padding: 12px 18px;
+}
+.display-options label:has(:checked) {
+  background: linear-gradient(135deg, #4d0d14, #240e11);
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+.display-options input,
+.larger input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--red);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+.display-options input {
+  margin-left: auto;
+}
+.display-options svg {
+  width: 38px;
+  height: 38px;
+}
+.preferences .display-options + p {
+  font-size: 15px;
+  margin: 17px 0;
+}
+.larger {
+  border-top: 1px solid #515158;
+  padding: 20px 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.security-list,
+.pricing-prefs {
+  border: 1px solid #49494e;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.security-list button {
+  font-weight: 550;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 56px;
+  gap: 18px;
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 18px;
+}
+.security-list button:hover {
+  background: #242428;
+}
+.security-list button + button {
+  border-top: 1px solid #49494e;
+}
+.security-list svg:first-child,
+.pricing-prefs svg {
+  width: 27px;
+  height: 27px;
+}
+.security-list svg:last-child {
+  margin-left: auto;
+}
+.pricing-prefs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 10px 0;
+}
+.pricing-prefs > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 2px 20px;
+  min-height: 60px;
+  overflow-wrap: anywhere;
+}
+.pricing-prefs > div + div {
+  border-left: 1px solid #49494e;
+}
+.pricing-prefs strong {
+  font: 600 24px var(--narrow);
+}
+.pricing-prefs button {
+  margin-left: auto;
+  min-height: 38px;
+  font-size: 17px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.password-field {
+  display: grid;
+  gap: 6px;
+}
+.password-field .field {
+  padding: 0 12px;
+}
+.password-field input {
+  height: 46px;
+  flex: 1;
+}
+.password-field button {
+  width: 40px;
+  height: 44px;
+}
+.large-type {
+  font-size: 18px;
+}
+.large-type
+  :is(
+    small,
+    td,
+    th,
+    .metrics span,
+    .links button,
+    .bar b,
+    .bar span,
+    .axis,
+    .rank b,
+    .account-profile,
+    .preferences p,
+    .summary small,
+    [role='alert']
+  ) {
+  font-size: 16px;
+}
+.large-type :is(.item strong, nav button, .primary, .secondary) {
+  font-size: 22px;
+}
+.large-type :is(input, select, textarea, .security-list button, label) {
+  font-size: 19px;
+}
+.large-type .account-profile {
+  gap: 6px;
+}
+.large-type .bar b,
+.large-type .axis {
+  font-size: 14px;
+}
+.large-type .chart {
+  min-width: 760px;
+}
+@container screen (max-width:1320px) {
+  .preferences .panel {
+    padding: 16px;
+  }
+  .display-options label {
+    font-size: 16px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .display-options svg {
+    width: 27px;
+    height: 27px;
+  }
+  .pricing-prefs > div {
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .pricing-prefs strong {
+    font-size: 20px;
+  }
+  .photo-edit .avatar {
+    width: 90px;
+    height: 90px;
+    font-size: 46px;
+  }
+}
+@container screen (max-width:1150px) {
+  .pricing-prefs {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .pricing-prefs > div {
+    padding: 10px 16px;
+  }
+  .pricing-prefs > div + div {
+    border-left: none;
+    border-top: 1px solid var(--edge);
+  }
+  .display-options {
+    gap: 8px;
+  }
+  .display-options label {
+    flex-wrap: wrap;
+    min-height: 70px;
+  }
+  .photo-edit {
+    gap: 16px;
+  }
+  .large-type .chart {
+    min-width: 0;
+  }
+}
+@container screen (max-width:980px) {
+  .workspace:has(.preferences) .banner {
+    padding-bottom: 12px;
+  }
+  .workspace:has(.preferences) .banner button {
+    min-width: 76px;
+  }
+  .mobile {
+    padding: 8px 14px;
+  }
+  .mobile > .plain {
+    height: 44px;
+    width: 44px;
+  }
+  .mobile > .plain svg {
+    width: 24px;
+    height: 24px;
+  }
+  aside {
+    overscroll-behavior: contain;
+  }
+  .workspace > .banner.inner {
+    min-height: 142px;
+    background-position: 65% 18%;
+    gap: 14px;
+  }
+  .workspace > .banner.inner h1 {
+    max-width: none;
+    font-size: clamp(28px, 8cqw, 52px);
+  }
+  .preferences .panel {
+    padding: 16px;
+  }
+  .large-type .chart {
+    min-width: 0;
+  }
+}
+@container screen (max-width:780px) {
+  .preferences {
+    grid-template-columns: 1fr;
+  }
+  .display-options {
+    margin-top: 0;
+    gap: 10px;
+  }
+  .display-options label {
+    min-height: 64px;
+  }
+  .profile-form {
+    gap: 14px;
+  }
+  .larger {
+    padding: 15px 0 7px;
+    font-size: 17px;
+  }
+  .security-list button {
+    font-size: 16px;
+    gap: 12px;
+    padding: 12px;
+  }
+  .security-list svg:first-child,
+  .pricing-prefs svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pricing-prefs > div {
+    padding: 10px;
+  }
+  .pricing-prefs button {
+    font-size: 16px;
+    padding: 7px 11px;
+  }
+  .preferences .secondary {
+    min-height: 44px;
+  }
+  .large-type .display-options label {
+    font-size: 17px;
+  }
+  .workspace .scroll td .item {
+    min-width: 0;
+  }
+  .workspace .scroll td .item strong {
+    overflow-wrap: anywhere;
+  }
+  .workspace .scroll td .item img {
+    width: 48px;
+  }
+  .workspace .scroll td:first-child:has(.item) {
+    grid-column: 1 / -1;
+  }
+  .workspace .scroll td:has(.item)::before,
+  .workspace .scroll td[data-label='']::before {
+    display: none;
+  }
+  .workspace .scroll td button:has(svg) {
+    min-height: 42px;
+    min-width: 44px;
+  }
+  .workspace .scroll td[data-label=''] button {
+    justify-content: center;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    justify-self: end;
+  }
+  .workspace .scroll td {
+    font-size: 14px;
+  }
+  .large-type .workspace .scroll td {
+    font-size: 17px;
+  }
+  .large-type .workspace .scroll td:before {
+    font-size: 14px;
+  }
+  .large-type .bar {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 116px;
+  }
+  .large-type .bar b {
+    font-size: 14px;
+  }
+  .large-type .bar span {
+    font-size: 15px;
+  }
+  dialog {
+    max-height: 94dvh;
+    max-width: min(96vw, 480px);
+    padding: 16px;
+  }
+  dialog header button {
+    width: 40px;
+    height: 40px;
+  }
+  dialog .scroll {
+    max-height: 46dvh;
+  }
+  dialog .scroll :is(table, tbody) {
+    display: block;
+  }
+  dialog .scroll thead {
+    display: none;
+  }
+  dialog .scroll tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--edge);
+    padding: 9px 0;
+  }
+  dialog .scroll td {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    text-align: left;
+  }
+  dialog .scroll td:first-child {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  dialog .scroll td:not(:first-child):before {
+    content: attr(data-label);
+    display: block;
+    color: #babac1;
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  dialog td input {
+    min-height: 42px;
+    width: 100%;
+    font-size: 16px;
+  }
+  .banner .actions button {
+    min-height: 44px;
+  }
+  .phone dialog {
+    width: min(96vw, 480px);
+  }
+}
+@container screen (max-width:540px) {
+  .display-options label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 11px;
+    gap: 5px;
+    font-size: 16px;
+  }
+  .display-options label svg {
+    grid-area: 1/1;
+  }
+  .display-options input {
+    grid-area: 1/2;
+    width: 19px;
+    height: 19px;
+  }
+  .display-options label span {
+    grid-column: 1/-1;
+  }
+  .photo-edit .avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 40px;
+  }
+  .photo-edit small {
+    font-size: 12px;
+  }
+  .profile-form .primary {
+    font-size: 21px;
+  }
+  .preferences .panel {
+    padding: 14px;
+  }
+  .preferences header {
+    margin-bottom: 13px;
+  }
+  .preferences .display-options + p {
+    font-size: 14px;
+  }
+  .preferences .photo-edit button {
+    font-size: 16px;
+  }
+  .large-type .preferences .photo-edit button {
+    font-size: 18px;
+  }
+  .password-field .field input {
+    font-size: 16px;
+  }
+  .large-type .banner button {
+    font-size: 17px;
+  }
+  .large-type .display-options label {
+    font-size: 16px;
+  }
+  .large-type .pricing-prefs button {
+    font-size: 17px;
+  }
+  .workspace .banner.inner h1 {
+    font-size: clamp(26px, 7.6cqw, 39px);
+  }
+  .workspace .banner.inner {
+    min-height: 128px;
+    background-position: 70% center;
+  }
+  .workspace .banner:not(.inner) h1 {
+    font-size: clamp(30px, 10cqw, 44px);
+  }
+  .workspace .banner .actions {
+    width: 100%;
+  }
+  .workspace .banner .actions button {
+    flex: auto;
+  }
+  .workspace .banner .actions button:only-child {
+    flex: none;
+  }
+}
+@container screen (max-width:370px) {
+  .preferences .panel {
+    padding: 12px;
+  }
+  .photo-edit {
+    gap: 10px;
+  }
+  .photo-edit .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+  }
+  .large-type .preferences .photo-edit button {
+    font-size: 16px;
+  }
+  .display-options label,
+  .large-type .display-options label {
+    font-size: 14px;
+  }
+  dialog .scroll tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .security-list button {
+    font-size: 15px;
+  }
+}
