@@ -4,6 +4,14 @@
 
 Sistema React + Vite com dados persistentes no Supabase. A pasta contém o aplicativo, as migrações SQL, as referências visuais e os testes. As ilustrações são interpretações da [imagem do perfil](https://www.instagram.com/insurgencia.hq/) e de uma [capa divulgada pelo Tocantins Cultural](https://tocantinscultural.com.br/estudantes-tocantinenses-participam-do-festival-internacional-de-quadrinhos-com-obra-propria/).
 
+## Publicar na Netlify
+
+1. Em [Importar um projeto](https://app.netlify.com/start), escolha GitHub e o repositório `marcio-000/inventario-insurgencia`. Selecione a branch `main` e mantenha a raiz do repositório como diretório base.
+2. Antes do primeiro deploy, adicione a variável de ambiente **VITE_SUPABASE_KEY** para o build de produção. Copie apenas o valor que começa com `sb_publishable_` do arquivo local `.env.local` ou de [API Keys do Supabase](https://supabase.com/dashboard/project/ccchmiplbngjoahihpyk/settings/api-keys). Nunca use uma chave secreta ou de serviço. Se alterar a variável depois, refaça o deploy.
+3. Clique em **Deploy**. O arquivo [netlify.toml](netlify.toml) define a URL do Supabase, Node.js 24, o comando `npm test && npm run build`, a pasta de publicação `dist` e os cabeçalhos HTTP. [Guia do Vite na Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/).
+4. Em [Authentication → URL Configuration](https://supabase.com/dashboard/project/ccchmiplbngjoahihpyk/auth/url-configuration), inclua a origem HTTPS do site em **Redirect URLs** para confirmação de e-mail e recuperação de senha. Se for o domínio principal, defina também **Site URL**. Preserve os endereços de outros ambientes ainda em uso.
+5. Confira o acesso em `/` e o modo de demonstração em `/?demo=1`. A publicação do site não aplica migrações SQL. O ajuste individual funciona com a versão anterior do banco. A contagem em lote depende da migração [inventory_counts](supabase/migrations/20261217160000_inventory_counts.sql).
+
 ## Publicar na Vercel
 
 1. Em [Novo projeto na Vercel](https://vercel.com/new), importe `marcio-000/inventario-insurgencia` com a branch `main` e a raiz do repositório. O arquivo [vercel.json](vercel.json) define Vite, instalação com npm, testes, build, saída em `dist` e cabeçalhos HTTP. O projeto usa Node.js 24.x.
