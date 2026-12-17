@@ -5,6 +5,8 @@
 [build.environment]
   NODE_VERSION = "24"
   VITE_SUPABASE_URL = "https://ccchmiplbngjoahihpyk.supabase.co"
+  # The public API origin also appears in the browser's Content-Security-Policy.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL"
 
 [[headers]]
   for = "/*"
